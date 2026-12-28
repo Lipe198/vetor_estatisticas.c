@@ -1,0 +1,66 @@
+#include <stdio.h>
+#define TAMANHO 15
+
+int main(){
+    int numero[TAMANHO];
+    int temp , i;
+    int maior_valor;
+    int menor_valor ;
+    float media; 
+    float  soma = 0;
+    int valores_acima_media = 0;
+    int valores_negativo = 0;
+// Primeiro for, usamos ele para conseguir todos os valores do vetor.
+for ( i = 0; i < TAMANHO; i++){
+    printf("Digite o valor do %i Vetor:\n", i);
+    scanf("%i", &numero[i]);
+    printf("O valor do vetor %i ehh: %i\n", i, numero[i]);
+    soma += numero[i]; // soma cada vetor que o usuário digita 
+    if(numero[i] < 0){
+        valores_negativo ++;// variável acumulativa para valores_negativos dentro do vetor 
+    }
+ } 
+// A partir disso podemos verificar quais são os valores maior e menor.
+ maior_valor = numero[0];
+ menor_valor = numero[0];
+// Segundo for, usamos ele para verificar o maior e o menor valor dentro do vetor.
+for (i = 0; i < TAMANHO; i++ ){
+    if(numero[i] > maior_valor){
+        maior_valor = numero[i];
+    }
+    if(numero[i] < menor_valor){
+        menor_valor = numero[i];
+    }
+}
+media = soma/ TAMANHO ; // media aritmetica dos numero do vetor 
+//Printamos os valores obtidos do maior, menor valor, da media e dos valore negativos totais dentro do vetor.
+printf("O valor do maior numero no vetor eh: %i\n", maior_valor);
+printf("O valor do menor numero do vetor eh: %i\n", menor_valor);
+printf("O valor da media do vetor eh igual a: %.2f\n", media);
+printf("A quantidade de numeros negativos dentro do vetor eh : %i\n", valores_negativo);
+//Terceiro for, usamos ele para ver quais valores temos acima da media aritmetica dentro do vetor.
+for (i = 0; i < TAMANHO; i++){
+    if( numero[i] > media){
+        valores_acima_media ++;
+    }
+}
+printf(" A quantidade de numeros acima da media eh igual: %i\n", valores_acima_media);
+
+
+
+// Quarto for, usamos ele para inverter os valores do vetor.
+for( i = 0; i < TAMANHO / 2; i++){
+    temp = numero[i];
+    numero[i] = numero[ TAMANHO - 1 - i];
+    numero[TAMANHO - 1 - i] = temp;
+
+}
+//Com esse for, estamos printando agora os valores obtidos dentro do quarto for.
+for (i = 0; i < TAMANHO ; i++){
+    printf(" O valor invertido ehh: %i\n", numero[i]);
+}
+return 0;
+
+
+
+}
